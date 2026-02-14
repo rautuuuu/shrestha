@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shrestha Computer - Money Recorder</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #ffffff;
+        }
+
+        header {
+            background: #c40000;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .card {
+            border: 2px solid #c40000;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #c40000;
+        }
+
+        input, select, button {
+            padding: 10px;
+            margin: 5px 0;
+            width: 100%;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #c40000;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #a00000;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #c40000;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #c40000;
+            color: white;
+        }
+
+        .summary span {
+            font-weight: bold;
+            color: #c40000;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    Shrestha Computer - Money Recorder
+</header>
+
+<div class="container">
+
+    <!-- Income Section -->
+    <div class="card">
+        <h2>Add Income</h2>
+        <input type="number" id="incomeInput" placeholder="Enter Income">
+        <button onclick="addIncome()">Add Income</button>
+    </div>
+
+    <!-- Expense Section -->
+    <div class="card">
+        <h2>Add Expense</h2>
+        <input type="number" id="expenseInput" placeholder="Enter Expense">
+        <button onclick="addExpense()">Add Expense</button>
+    </div>
+
+    <!-- Summary -->
+    <div class="card summary">
+        <h2>Summary</h2>
+        <p>Total Income: <span id="totalIncome">0</span></p>
+        <p>Total Expense: <span id="totalExpense">0</span></p>
+        <p>Saving: <span id="saving">0</span></p>
+        <p>Total Balance: <span id="totalBalance">0</span></p>
+    </div>
+
+    <!-- AI Calculator -->
+    <div class="card">
+        <h2>AI Calculator</h2>
+        <input type="number" id="num1" placeholder="Number 1">
+        <input type="number" id="num2" placeholder="Number 2">
+
+        <select id="operation">
+            <option value="add">Plus (+)</option>
+            <option value="subtract">Minus (-)</option>
+            <option value="multiply">Multiply (×)</option>
+            <option value="divide">Divide (÷)</option>
+        </select>
+
+        <button onclick="calculate()">Calculate</button>
+        <p>Result: <span id="result">0</span></p>
+    </div>
+
+    <!-- Daily Records -->
+    <div class="card">
+        <h2>Daily Records</h2>
+
+        <table id="dayTable">
+            <tr>
+                <th>Day</th>
+                <th>Income</th>
+                <th>Expense</th>
+                <th>Saving</th>
+                <th>Total</th>
+            </tr>
+        </table>
+
+        <button onclick="addDay()">Add New Day</button>
+    </div>
+
+</div>
+
+<script>
+    let totalIncome = 0;
+    let totalExpense = 0;
+    let currentDay = 0;
+
+    function updateSummary() {
+        let saving = totalIncome - totalExpense;
+
+        document.getElementById("totalIncome").innerText = totalIncome;
+        document.getElementById("totalExpense").innerText = totalExpense;
+        document.getElementById("saving").innerText = saving;
+        document.getElementById("totalBalance").innerText = saving;
+
+        if(currentDay > 0) {
+            let row = document.getElementById("dayTable").rows[currentDay];
+            row.cells[1].innerText = totalIncome;
+            row.cells[2].innerText = totalExpense;
+            row.cells[3].innerText = saving;
+            row.cells[4].innerText = saving;
+        }
+    }
+
+    function addIncome() {
+        let income = parseFloat(document.getElementById("incomeInput").value) || 0;
+        totalIncome += income;
+        updateSummary();
+    }
+
+    function addExpense() {
+        let expense = parseFloat(document.getElementById("expenseInput").value) || 0;
+        totalExpense += expense;
+        updateSummary();
+    }
+
+    function calculate() {
+        let num1 = parseFloat(document.getElementById("num1").value) || 0;
+        let num2 = parseFloat(document.getElementById("num2").value) || 0;
+        let op = document.getElementById("operation").value;
+        let result;
+
+        if(op === "add") result = num1 + num2;
+        if(op === "subtract") result = num1 - num2;
+        if(op === "multiply") result = num1 * num2;
+        if(op === "divide") result = num2 !== 0 ? num1 / num2 : "Error";
+
+        document.getElementById("result").innerText = result;
+    }
+
+    function addDay() {
+        currentDay++;
+        totalIncome = 0;
+        totalExpense = 0;
+
+        let table = document.getElementById("dayTable");
+        let row = table.insertRow();
+
+        row.insertCell(0).innerText = "Day " + currentDay;
+        row.insertCell(1).innerText = 0;
+        row.insertCell(2).innerText = 0;
+        row.insertCell(3).innerText = 0;
+        row.insertCell(4).innerText = 0;
+
+        updateSummary();
+    }
+
+    // Automatically create Day 1
+    window.onload = function() {
+        addDay();
+    }
+</script>
+
+</body>
+</html>
+#include <iostream>
+using namespace std;
+
+double calculate(double a, double b, char op) {
+    switch(op) {
+        case '+': return a + b;
+        case '-': return a - b;
+        case '*': return a * b;
+        case '/': return (b != 0) ? a / b : 0;
+        default: return 0;
+    }
+}
+
+int main() {
+    double num1, num2;
+    char op;
+
+    cout << "Enter first number: ";
+    cin >> num1;
+
+    cout << "Enter second number: ";
+    cin >> num2;
+
+    cout << "Choose operation (+ - * /): ";
+    cin >> op;
+
+    cout << "Result: " << calculate(num1, num2, op);
+
+    return 0;
+}
